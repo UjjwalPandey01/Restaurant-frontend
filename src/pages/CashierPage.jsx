@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { api } from "../api/client";
+import { api, getAuth } from "../api/client";
 
 export default function CashierPage() {
-  const restaurantId = 1;
+  const auth = getAuth();
+  const restaurantId = auth?.restaurantId;
   const [orders, setOrders] = useState([]);
   const [unpaidOnly, setUnpaidOnly] = useState(true);
   const [loading, setLoading] = useState(true);

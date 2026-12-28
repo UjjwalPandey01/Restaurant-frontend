@@ -20,8 +20,8 @@ function playChime() {
 }
 
 export default function KitchenPage() {
-  const restaurantId = 1;
   const auth = getAuth();
+  const restaurantId = auth?.restaurantId;
   const [orders, setOrders] = useState([]);
   const [activeOnly, setActiveOnly] = useState(true);
   const [loading, setLoading] = useState(true);

@@ -58,13 +58,6 @@ export default function LoginPage({ onLogin }) {
             {loading ? "Signing in..." : "Login"}
           </button>
         </form>
-
-        <div className="demo-box">
-          <strong>Demo Logins:</strong>
-          <div className="small muted">Admin: <code>admin</code> / <code>admin123</code></div>
-          <div className="small muted">Cashier: <code>cashier</code> / <code>cashier123</code></div>
-          <div className="small muted">Kitchen: <code>kitchen</code> / <code>kitchen123</code></div>
-        </div>
       </div>
     </div>
   );

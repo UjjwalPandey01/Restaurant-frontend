@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { api } from "../api/client";
+import { api, getAuth } from "../api/client";
 
 export default function AdminPage() {
-  const restaurantId = 1;
+  const auth = getAuth();
+  const restaurantId = auth?.restaurantId;
   const [tab, setTab] = useState("menu");
   const [menu, setMenu] = useState([]);
   const [tables, setTables] = useState([]);
@@ -336,7 +337,7 @@ export default function AdminPage() {
                     @{u.username} • <span className="badge badge-new">{u.role}</span>
                   </div>
                 </div>
-                {u.username !== "admin" && (
+                {u.username !== auth?.username && (
                   <button
                     className="btn btn-danger btn-sm"
                     onClick={() => handleDeleteStaff(u.id)}

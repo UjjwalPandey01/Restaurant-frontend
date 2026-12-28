@@ -52,12 +52,14 @@ function TopNav({ auth, onLogout }) {
       <div className="topnav-inner">
         <span className="brand">QR Dine</span>
         <div className="nav-links">
-          <Link
-            to="/order?restaurant=1&table=1"
-            className={location.pathname === "/order" ? "nav-active" : ""}
-          >
-            Customer Menu
-          </Link>
+          {auth?.restaurantId && (
+            <Link
+              to={`/order?restaurant=${auth.restaurantId}&table=1`}
+              className={location.pathname === "/order" ? "nav-active" : ""}
+            >
+              Customer Menu
+            </Link>
+          )}
 
           {(!auth || auth.role === "ADMIN" || auth.role === "KITCHEN") && (
             <Link
@@ -111,7 +113,7 @@ export default function App() {
     <BrowserRouter>
       <TopNav auth={auth} onLogout={() => setAuthState(null)} />
       <Routes>
-        <Route path="/" element={<Navigate to="/order?restaurant=1&table=1" replace />} />
+        <Route path="/" element={<Navigate to="/login" replace />} />
         <Route path="/order" element={<CustomerOrderPage />} />
         <Route path="/login" element={<LoginPage onLogin={setAuthState} />} />
         <Route

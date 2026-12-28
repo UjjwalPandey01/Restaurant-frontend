@@ -5,8 +5,10 @@ import { api } from "../api/client";
 
 export default function CustomerOrderPage() {
   const [searchParams] = useSearchParams();
-  const restaurantId = Number(searchParams.get("restaurant") || 1);
-  const tableNumber = Number(searchParams.get("table") || 1);
+  const restaurantParam = searchParams.get("restaurant");
+  const tableParam = searchParams.get("table");
+  const restaurantId = restaurantParam ? Number(restaurantParam) : null;
+  const tableNumber = tableParam ? Number(tableParam) : null;
 
   const [restaurant, setRestaurant] = useState(null);
   const [menu, setMenu] = useState([]);
@@ -31,6 +33,10 @@ export default function CustomerOrderPage() {
   const [placedOrder, setPlacedOrder] = useState(null);
 
   useEffect(() => {
+    if (!restaurantId || !tableNumber) {
+      setLoading(false);
+      return;
+    }
     let cancelled = false;
     async function load() {
       try {
@@ -169,6 +175,19 @@ export default function CustomerOrderPage() {
           `Table ${tableNumber} Order`
         )}`
       : null;
+
+  if (!restaurantId || !tableNumber) {
+    return (
+      <div className="container narrow">
+        <div className="card center-box">
+          <h2>Scan a Table QR Code</h2>
+          <p className="muted">
+            Please scan the QR code on your restaurant table to open the menu and place an order.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   if (loading) {
     return (
